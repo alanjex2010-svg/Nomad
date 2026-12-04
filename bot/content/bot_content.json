@@ -1,0 +1,305 @@
+{
+  "links": {
+    "telegram": "https://t.me/ushqyn",
+    "instagram": "https://instagram.com/ushqyn",
+    "bot": "ushqyn_kz_bot",
+    "email": "hello@ushqyn.kz"
+  },
+  "siteUrl": "https://ushqyn.vercel.app",
+  "zones": [
+    {
+      "id": "study",
+      "ru": "Study & Team",
+      "kk": "Study & Team"
+    },
+    {
+      "id": "make",
+      "ru": "Make Lab",
+      "kk": "Make Lab"
+    },
+    {
+      "id": "chembio",
+      "ru": "Хим-био класс",
+      "kk": "Хим-био сыныбы"
+    },
+    {
+      "id": "lounge",
+      "ru": "Лаунж",
+      "kk": "Лаунж"
+    },
+    {
+      "id": "hall",
+      "ru": "Event Hall",
+      "kk": "Event Hall"
+    },
+    {
+      "id": "qadam",
+      "ru": "Qadam",
+      "kk": "Qadam"
+    }
+  ],
+  "schedule": {
+    "ru": {
+      "hours": "Открыто: будни 14:00–21:00, выходные 11:00–20:00",
+      "days": [
+        {
+          "name": "Понедельник",
+          "short": "Пн",
+          "events": [
+            {
+              "time": "16:00",
+              "title": "Учебный клуб: готовимся вместе",
+              "zone": "Study & Team",
+              "highlight": false
+            },
+            {
+              "time": "18:00",
+              "title": "Arduino с нуля",
+              "zone": "Make Lab",
+              "highlight": false
+            }
+          ]
+        },
+        {
+          "name": "Вторник",
+          "short": "Вт",
+          "events": [
+            {
+              "time": "16:00",
+              "title": "3D-моделирование",
+              "zone": "Make Lab",
+              "highlight": false
+            },
+            {
+              "time": "18:30",
+              "title": "Опыты по химии",
+              "zone": "Хим-био класс",
+              "highlight": false
+            }
+          ]
+        },
+        {
+          "name": "Среда",
+          "short": "Ср",
+          "events": [
+            {
+              "time": "16:00",
+              "title": "Разговорный клуб английского",
+              "zone": "Study & Team",
+              "highlight": false
+            },
+            {
+              "time": "18:00",
+              "title": "Лекция гостя",
+              "zone": "Event Hall",
+              "highlight": false
+            }
+          ]
+        },
+        {
+          "name": "Четверг",
+          "short": "Чт",
+          "events": [
+            {
+              "time": "16:00",
+              "title": "Биология: работа с микроскопом",
+              "zone": "Хим-био класс",
+              "highlight": false
+            },
+            {
+              "time": "18:00",
+              "title": "Встреча молодёжного совета",
+              "zone": "Лаунж",
+              "highlight": false
+            }
+          ]
+        },
+        {
+          "name": "Пятница",
+          "short": "Пт",
+          "events": [
+            {
+              "time": "16:00",
+              "title": "Работа над проектами",
+              "zone": "Qadam",
+              "highlight": false
+            },
+            {
+              "time": "19:00",
+              "title": "Ushqyn Night — открытый вечер",
+              "zone": "Event Hall",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "name": "Суббота",
+          "short": "Сб",
+          "events": [
+            {
+              "time": "12:00",
+              "title": "Мастер-класс от участника",
+              "zone": "Event Hall",
+              "highlight": false
+            },
+            {
+              "time": "15:00",
+              "title": "Настольные игры",
+              "zone": "Лаунж",
+              "highlight": false
+            }
+          ]
+        },
+        {
+          "name": "Воскресенье",
+          "short": "Вс",
+          "events": [
+            {
+              "time": "12:00",
+              "title": "Свободная мастерская",
+              "zone": "Make Lab",
+              "highlight": false
+            },
+            {
+              "time": "15:00",
+              "title": "Отдых, пространство открыто",
+              "zone": "Лаунж",
+              "highlight": false
+            }
+          ]
+        }
+      ]
+    },
+    "kk": {
+      "hours": "Жұмыс уақыты: жұмыс күндері 14:00–21:00, демалыс күндері 11:00–20:00",
+      "days": [
+        {
+          "name": "Дүйсенбі",
+          "short": "Дс",
+          "events": [
+            {
+              "time": "16:00",
+              "title": "Оқу клубы: бірге дайындаламыз",
+              "zone": "Study & Team",
+              "highlight": false
+            },
+            {
+              "time": "18:00",
+              "title": "Arduino нөлден",
+              "zone": "Make Lab",
+              "highlight": false
+            }
+          ]
+        },
+        {
+          "name": "Сейсенбі",
+          "short": "Сс",
+          "events": [
+            {
+              "time": "16:00",
+              "title": "3D-модельдеу",
+              "zone": "Make Lab",
+              "highlight": false
+            },
+            {
+              "time": "18:30",
+              "title": "Химиядан тәжірибелер",
+              "zone": "Хим-био сыныбы",
+              "highlight": false
+            }
+          ]
+        },
+        {
+          "name": "Сәрсенбі",
+          "short": "Ср",
+          "events": [
+            {
+              "time": "16:00",
+              "title": "Ағылшын тілінде сөйлесу клубы",
+              "zone": "Study & Team",
+              "highlight": false
+            },
+            {
+              "time": "18:00",
+              "title": "Қонақтың дәрісі",
+              "zone": "Event Hall",
+              "highlight": false
+            }
+          ]
+        },
+        {
+          "name": "Бейсенбі",
+          "short": "Бс",
+          "events": [
+            {
+              "time": "16:00",
+              "title": "Биология: микроскоппен жұмыс",
+              "zone": "Хим-био сыныбы",
+              "highlight": false
+            },
+            {
+              "time": "18:00",
+              "title": "Жастар кеңесінің жиналысы",
+              "zone": "Лаунж",
+              "highlight": false
+            }
+          ]
+        },
+        {
+          "name": "Жұма",
+          "short": "Жм",
+          "events": [
+            {
+              "time": "16:00",
+              "title": "Жобалармен жұмыс",
+              "zone": "Qadam",
+              "highlight": false
+            },
+            {
+              "time": "19:00",
+              "title": "Ushqyn Night — ашық кеш",
+              "zone": "Event Hall",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "name": "Сенбі",
+          "short": "Сн",
+          "events": [
+            {
+              "time": "12:00",
+              "title": "Қатысушының шеберлік сабағы",
+              "zone": "Event Hall",
+              "highlight": false
+            },
+            {
+              "time": "15:00",
+              "title": "Үстел ойындары",
+              "zone": "Лаунж",
+              "highlight": false
+            }
+          ]
+        },
+        {
+          "name": "Жексенбі",
+          "short": "Жс",
+          "events": [
+            {
+              "time": "12:00",
+              "title": "Еркін шеберхана",
+              "zone": "Make Lab",
+              "highlight": false
+            },
+            {
+              "time": "15:00",
+              "title": "Демалыс, кеңістік ашық",
+              "zone": "Лаунж",
+              "highlight": false
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
