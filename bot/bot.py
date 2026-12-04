@@ -129,7 +129,7 @@ T: dict[str, dict[str, str]] = {
         "phone_q": "Твой номер телефона (например, +7 700 123 45 67):",
         "phone_bad": "Не похоже на номер. Напиши, например: +7 700 123 45 67",
         "parent_q": "Телефон мамы, папы или другого взрослого, который за тебя отвечает:",
-        "interests_q": "Что тебе интересно? Можно выбрать несколько, потом нажми «Готово».",
+        "interests_q": "Что тебе интересно? Вот что есть в Ushqyn — выбери одно или несколько, потом нажми «Готово».",
         "interest_free": "Просто общаться",
         "done": "Готово ✓",
         "pick_one": "Выбери хотя бы одно 👆",
@@ -216,7 +216,7 @@ T: dict[str, dict[str, str]] = {
         "phone_q": "Телефон нөмірің (мысалы, +7 700 123 45 67):",
         "phone_bad": "Нөмірге ұқсамайды. Мысалы: +7 700 123 45 67",
         "parent_q": "Анаңның, әкеңнің немесе сен үшін жауапты басқа ересектің телефоны:",
-        "interests_q": "Саған не қызық? Бірнешеуін таңдауға болады, сосын «Дайын» бас.",
+        "interests_q": "Саған не қызық? Ushqyn-да мыналар бар — біреуін не бірнешеуін таңда, сосын «Дайын» бас.",
         "interest_free": "Жай араласу",
         "done": "Дайын ✓",
         "pick_one": "Кем дегенде біреуін таңда 👆",
@@ -362,9 +362,23 @@ def next_night(lang: str) -> str:
     return "—"
 
 
+# Значки зон — одинаковые в пояснении и на кнопках, чтобы было легко сопоставить.
+ZONE_ICONS = {"study": "📚", "make": "🛠", "chembio": "🧪", "lounge": "🛋", "hall": "🎤", "qadam": "🚀", "free": "💬"}
+
+
 def zones(lang: str) -> list[tuple[str, str]]:
     z = [(item["id"], item[lang]) for item in read_content()["zones"]]
     return z + [("free", T[lang]["interest_free"])]
+
+
+def zones_explained(lang: str) -> str:
+    """Список зон простыми словами: «🛠 Make Lab — инженерная мастерская: 3D-печать, …»."""
+    lines = []
+    for item in read_content()["zones"]:
+        about = item.get("about", {}).get(lang, "")
+        about = about[:1].lower() + about[1:] if about[:1].isalpha() and not about[:1].isascii() else about
+        lines.append(f"{ZONE_ICONS.get(item['id'], '•')} {item[lang]} — {about}")
+    return "\n".join(lines)
 
 
 async def notify_admin(context: ContextTypes.DEFAULT_TYPE, text: str) -> bool:
@@ -486,13 +500,18 @@ async def ask_interests(update: Update, context: ContextTypes.DEFAULT_TYPE, edit
     lang = lang_of(update, ud)
     ud["state"] = S_INTERESTS
     chosen = set(ud["form"].setdefault("interests", []))
-    rows = [[(("✓ " if zid in chosen else "") + name, f"int:{zid}")] for zid, name in zones(lang)]
+    rows = [
+        [(("✅ " if zid in chosen else ZONE_ICONS.get(zid, "") + " ") + name, f"int:{zid}")]
+        for zid, name in zones(lang)
+    ]
     rows.append([(T[lang]["done"], "int_done")])
     markup = kb(*rows)
     if edit_msg is not None:
         await edit_msg.edit_message_reply_markup(reply_markup=markup)
     else:
-        await update.effective_message.reply_text(T[lang]["interests_q"], reply_markup=markup)
+        await update.effective_message.reply_text(
+            T[lang]["interests_q"] + "\n\n" + zones_explained(lang), reply_markup=markup
+        )
 
 
 def interest_names(lang: str, ids: list[str]) -> str:

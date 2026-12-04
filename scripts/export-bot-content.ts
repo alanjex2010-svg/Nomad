@@ -13,6 +13,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const outDir = join(root, 'bot', 'content')
 mkdirSync(outDir, { recursive: true })
 
+/* «Доски и флипчарты» → «доски и флипчарты», но «Arduino», «3D-печать», «Ushqyn Night» не трогаем */
+const lowerCyr = (s: string) => (/^[А-ЯЁӘҒҚҢӨҰҮҺІ]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s)
+
 const ZONES: ZoneId[] = ['study', 'make', 'chembio', 'lounge', 'hall', 'qadam']
 
 function infoMd(lang: Lang, t: Dict): string {
@@ -65,6 +68,11 @@ const json = {
     id,
     ru: translations.ru.zones.items[id].name,
     kk: translations.kk.zones.items[id].name,
+    // Пояснение простыми словами — бот показывает его при выборе интересов
+    about: {
+      ru: `${translations.ru.zones.items[id].short}: ${translations.ru.zones.items[id].tags.map(lowerCyr).join(', ')}`,
+      kk: `${translations.kk.zones.items[id].short}: ${translations.kk.zones.items[id].tags.map(lowerCyr).join(', ')}`,
+    },
   })),
   schedule: Object.fromEntries(
     (['ru', 'kk'] as Lang[]).map((l) => {
