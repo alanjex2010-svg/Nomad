@@ -37,3 +37,4 @@ bot/__pycache__/
 .vercel
 bot/state.pickle*
 bot/ideas.csv
+bot/launchd.log
