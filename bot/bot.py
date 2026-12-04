@@ -845,15 +845,17 @@ def main() -> None:
         lang = lang_of(update, context.user_data)
         await update.effective_message.reply_text(schedule_text(lang))
 
-    app.add_handler(CommandHandler("start", cmd_start))
-    app.add_handler(CommandHandler("join", start_join))
-    app.add_handler(CommandHandler("schedule", cmd_schedule))
-    app.add_handler(CommandHandler("stop", unsubscribe))
+    # В личке — всё; в группе команды — только /id и /reply (бот не болтает в чате команды).
+    private = filters.ChatType.PRIVATE
+    app.add_handler(CommandHandler("start", cmd_start, filters=private))
+    app.add_handler(CommandHandler("join", start_join, filters=private))
+    app.add_handler(CommandHandler("schedule", cmd_schedule, filters=private))
+    app.add_handler(CommandHandler("stop", unsubscribe, filters=private))
     app.add_handler(CommandHandler("id", cmd_id))
     app.add_handler(CommandHandler("reply", cmd_reply))
     app.add_handler(CallbackQueryHandler(on_button))
-    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, on_text))
-    app.add_handler(MessageHandler(~filters.TEXT & ~filters.COMMAND, on_other))
+    app.add_handler(MessageHandler(private & filters.TEXT & ~filters.COMMAND, on_text))
+    app.add_handler(MessageHandler(private & ~filters.TEXT & ~filters.COMMAND, on_other))
     app.add_error_handler(on_error)
 
     log.info("Бот Ushqyn запущен, модель Gemini: %s. Остановить: Ctrl+C", GEMINI_MODEL)
