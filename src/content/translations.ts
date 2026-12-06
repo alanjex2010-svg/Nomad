@@ -38,7 +38,7 @@ export type Dict = {
     hours: string
     days: { name: string; short: string; events: Event[] }[]
   }
-  traction: { title: string; members: string; survey: string }
+  traction: { title: string; members: string; waitlist: string }
   parents: {
     title: string
     lead: string
@@ -254,7 +254,7 @@ const ru: Dict = {
   traction: {
     title: 'Уже горит',
     members: 'участников в сообществе',
-    survey: 'ответов в нашем опросе',
+    waitlist: 'человек уже хотят к нам',
   },
   parents: {
     title: 'Родителям и партнёрам',
@@ -539,7 +539,7 @@ const kk: Dict = {
   traction: {
     title: 'Ұшқын жанып тұр',
     members: 'қауымдастық қатысушысы',
-    survey: 'сауалнамадағы жауап',
+    waitlist: 'адам бізге келгісі келеді',
   },
   parents: {
     title: 'Ата-аналар мен серіктестерге',

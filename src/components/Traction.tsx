@@ -32,7 +32,7 @@ export function Traction() {
   const { t } = useI18n()
   const rows = [
     { value: config.stats.members, label: t.traction.members },
-    { value: config.stats.survey, label: t.traction.survey },
+    { value: config.stats.waitlist, label: t.traction.waitlist },
   ]
   return (
     <section aria-labelledby="traction-title" className="bg-bg">
