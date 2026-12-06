@@ -49,7 +49,8 @@ export function Traction() {
   const { t } = useI18n()
   const waitlist = useWaitlist()
   const rows = [
-    { value: config.stats.members, label: t.traction.members },
+    // «Участников» показываем, только когда они появятся (members > 0)
+    ...(config.stats.members > 0 ? [{ value: config.stats.members, label: t.traction.members }] : []),
     { value: waitlist, label: t.traction.waitlist },
   ]
   return (
