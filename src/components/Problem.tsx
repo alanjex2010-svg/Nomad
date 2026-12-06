@@ -28,9 +28,9 @@ export function Problem() {
                 className={`border-t-2 border-text py-8 first:border-t-0 first:pt-0 md:py-10 ${i % 2 ? 'md:pl-16' : ''}`}
               >
                 <figure>
-                  <blockquote className="font-display text-[clamp(1.3rem,4.6vw,2rem)] leading-[1.2] font-semibold tracking-[-0.02em] text-pretty">
-                    «{q.text}»
-                  </blockquote>
+                  <p className="font-display text-[clamp(1.3rem,4.6vw,2rem)] leading-[1.2] font-semibold tracking-[-0.02em] text-pretty">
+                    {q.text}
+                  </p>
                   <figcaption className="mt-4 flex items-center gap-3 text-text/75">
                     <HornMark className="w-7 text-secondary" />
                     {q.who}
