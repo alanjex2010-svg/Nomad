@@ -28,11 +28,29 @@ function Counter({ value }: { value: number }) {
   )
 }
 
+function useWaitlist() {
+  const [n, setN] = useState(config.stats.waitlist)
+  useEffect(() => {
+    let alive = true
+    fetch('/api/stats')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (alive && typeof d?.waitlist === 'number') setN(d.waitlist)
+      })
+      .catch(() => {})
+    return () => {
+      alive = false
+    }
+  }, [])
+  return n
+}
+
 export function Traction() {
   const { t } = useI18n()
+  const waitlist = useWaitlist()
   const rows = [
     { value: config.stats.members, label: t.traction.members },
-    { value: config.stats.waitlist, label: t.traction.waitlist },
+    { value: waitlist, label: t.traction.waitlist },
   ]
   return (
     <section aria-labelledby="traction-title" className="bg-bg">

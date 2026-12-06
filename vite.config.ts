@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { readFileSync } from 'node:fs'
 import { defineConfig, type Plugin } from 'vite'
 import { handleIdea } from './api/idea.ts'
+import { fetchWaitlist } from './api/stats.ts'
 import { config } from './src/content/config.ts'
 import { translations } from './src/content/translations.ts'
 
@@ -64,6 +65,11 @@ function localIdeaApi(): Plugin {
   return {
     name: 'ushqyn-local-idea-api',
     configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        if (req.url?.split('?')[0] !== '/api/stats') return next()
+        res.setHeader('Content-Type', 'application/json')
+        res.end(JSON.stringify({ waitlist: await fetchWaitlist() }))
+      })
       server.middlewares.use((req, res, next) => {
         // Только точный адрес /api/idea — сам файл api/idea.ts браузер грузит как модуль.
         if (req.url?.split('?')[0] !== '/api/idea') return next()

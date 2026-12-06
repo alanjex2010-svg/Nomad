@@ -36,11 +36,17 @@ export const config = {
     email: '', // TODO: почта для родителей и партнёров (пусто — пишут боту)
   },
 
+  /* Число «хотят к нам» берётся автоматически из Google-формы
+     «Ushqyn — место, где готовятся к будущему» (опубликован только лист с числом).
+     Пусто '' — показывается stats.waitlist. */
+  waitlistSheetCsv:
+    'https://docs.google.com/spreadsheets/d/e/2PACX-1vS3wUYdM3fVaHXflcx7QqKOMcjlG_Fy_ZWfQ0sJKsWR5skt9mxIcVTWvNE8BTZE2gl--9nbYr6AZ2Dc/pub?gid=111609771&single=true&output=csv',
+
   /* ---------- Цифры трекшна ----------
      Просто впишите числа. Они анимируются при прокрутке. */
   stats: {
     members: 0, // TODO: участников в сообществе
-    waitlist: 40, // сколько человек уже хотят к нам (обновляйте по мере роста)
+    waitlist: 37, // запасное число, если Google Таблица недоступна
   },
 }
 
