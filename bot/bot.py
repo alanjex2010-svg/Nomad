@@ -24,9 +24,11 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from dotenv import load_dotenv
+
+import moderation
 from google import genai
 from google.genai import types
-from telegram import BotCommand, InlineKeyboardButton, InlineKeyboardMarkup, Update
+from telegram import BotCommand, BotCommandScopeAllGroupChats, InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.constants import ChatAction
 from telegram.ext import (
     Application,
@@ -681,9 +683,15 @@ async def on_button(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         name = ud["form"]["name"]
         reset_form(ud)
         links = read_content()["links"]
+        try:
+            chat_link = await moderation.invite_link(context)
+        except Exception as e:
+            log.warning("Не удалось получить ссылку в чат участников: %s", e)
+            chat_link = None
         await q.message.reply_text(
             t["thanks"].format(name=name, night=next_night(lang)),
             reply_markup=kb(
+                *([[(moderation.T[lang]["chat_btn"], "url:" + chat_link)]] if chat_link else []),
                 *([[(t["btn_channel"], "url:" + links["telegram"])]] if links.get("telegram") else []),
                 [(t["btn_schedule"], "schedule")],
             ),
@@ -827,6 +835,9 @@ async def post_init(app: Application) -> None:
         BotCommand("schedule", "Расписание / Кесте"),
         BotCommand("stop", "Отписаться от анонсов"),
     ])
+    await app.bot.set_my_commands(
+        [BotCommand("rules", "Правила чата / Чат ережелері")], scope=BotCommandScopeAllGroupChats()
+    )
     # Обновляем только то, что отличается: у Telegram жёсткий лимит на смену имени.
     for code, p in PROFILE.items():
         lc = code or None
@@ -877,6 +888,14 @@ def main() -> None:
     app.add_handler(CallbackQueryHandler(on_button))
     app.add_handler(MessageHandler(private & filters.TEXT & ~filters.COMMAND, on_text))
     app.add_handler(MessageHandler(private & ~filters.TEXT & ~filters.COMMAND, on_other))
+    # Чат участников: модерация, заявки на вступление, /rules, /setup
+    moderation.register(
+        app,
+        admin_chat_id=ADMIN_CHAT_ID,
+        leads_file=LEADS_FILE,
+        bot_username=lambda: read_content()["links"]["bot"],
+        notify_admin=notify_admin,
+    )
     app.add_error_handler(on_error)
 
     log.info("Бот Ushqyn запущен, модель Gemini: %s. Остановить: Ctrl+C", GEMINI_MODEL)
