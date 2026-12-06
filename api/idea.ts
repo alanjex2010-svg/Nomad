@@ -9,13 +9,14 @@
    Анонимность: мы НЕ отправляем и НЕ сохраняем имя, контакты, IP или
    другие данные о человеке — только тему и текст идеи. */
 
-export const TOPICS = ['space', 'events', 'rules', 'other'] as const
+export const TOPICS = ['space', 'events', 'rules', 'city', 'other'] as const
 export type Topic = (typeof TOPICS)[number]
 
 const TOPIC_NAMES: Record<Topic, string> = {
   space: 'Пространство и зоны',
   events: 'События и расписание',
   rules: 'Правила и сообщество',
+  city: 'Проблема города',
   other: 'Другое',
 }
 

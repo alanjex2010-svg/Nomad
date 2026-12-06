@@ -66,6 +66,7 @@ export function Header() {
     { href: '#zones', label: t.nav.zones },
     { href: '#how', label: t.nav.how },
     { href: '#schedule', label: t.nav.schedule },
+    { href: '#city', label: t.nav.city },
     { href: '#parents', label: t.nav.parents },
     { href: '#faq', label: t.nav.faq },
     { href: '#ideas', label: t.nav.ideas },

@@ -38,6 +38,10 @@ function infoMd(lang: Lang, t: Dict): string {
   t.journey.spend.forEach((e) => L.push(`- ${e.what}: ${e.amount}`))
   L.push('', `${t.journey.council.title}: ${t.journey.council.text}`)
   L.push(`${t.journey.night.title}: ${t.journey.night.text}`)
+  h(t.city.title)
+  L.push(t.city.lead, t.city.season)
+  t.city.steps.forEach((st, i) => L.push(`${i + 1}. ${st.name}: ${st.text}`))
+  L.push(`${t.city.joinTitle}: ${t.city.joinText}`)
   h(t.schedule.title)
   L.push(t.schedule.hours)
   for (const d of t.schedule.days) {

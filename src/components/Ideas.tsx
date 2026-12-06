@@ -1,8 +1,9 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useI18n } from '../i18n'
 import { MAX_LEN, MIN_LEN, TOPICS, type Topic } from '../../api/idea'
 import { SparkMark } from './Graphics'
+import { IDEA_TOPIC_EVENT } from './City'
 
 type Status = 'idle' | 'sending' | 'success' | 'error'
 
@@ -13,6 +14,19 @@ export function Ideas() {
   const [trap, setTrap] = useState('') // поле-ловушка для спам-ботов
   const [status, setStatus] = useState<Status>('idle')
   const [error, setError] = useState('')
+
+  // Кнопка «Предложить проблему города» сразу выбирает нужную тему
+  useEffect(() => {
+    const pick = (e: Event) => {
+      const id = (e as CustomEvent).detail
+      if (TOPICS.includes(id)) {
+        setTopic(id)
+        setStatus('idle')
+      }
+    }
+    window.addEventListener(IDEA_TOPIC_EVENT, pick)
+    return () => window.removeEventListener(IDEA_TOPIC_EVENT, pick)
+  }, [])
 
   const tooShort = text.trim().length < MIN_LEN
 

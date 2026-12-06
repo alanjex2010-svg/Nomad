@@ -7,6 +7,7 @@ import { Problem } from './components/Problem'
 import { About } from './components/About'
 import { Zones } from './components/Zones'
 import { Journey } from './components/Journey'
+import { City } from './components/City'
 import { Schedule } from './components/Schedule'
 import { Traction } from './components/Traction'
 import { Parents } from './components/Parents'
@@ -34,6 +35,7 @@ function Page() {
         <Journey />
         <Schedule />
         <Traction />
+        <City />
         <Parents />
         <Faq />
         <Ideas />
