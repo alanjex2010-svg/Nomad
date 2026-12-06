@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>__TITLE__</title>
     <meta name="description" content="__DESCRIPTION__" />
+    __GOOGLE_VERIFICATION__
     <meta name="theme-color" content="#f5f7ee" />
     <link rel="canonical" href="__SITE_URL__/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -34,14 +35,25 @@
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "Ushqyn",
+        "alternateName": __ALT_NAMES__,
+        "description": "__DESCRIPTION__",
         "url": "__SITE_URL__/",
         "logo": "__SITE_URL__/apple-touch-icon.png",
         "areaServed": "Almaty, Kazakhstan"
       }
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Ushqyn",
+        "alternateName": __ALT_NAMES__,
+        "url": "__SITE_URL__/"
+      }
+    </script>
   </head>
   <body>
-    <noscript>Ushqyn — молодёжное пространство в Алматы для подростков 13–19 лет. Включите JavaScript, чтобы увидеть сайт.</noscript>
+    <noscript><h1>Ushqyn (Ушкын, Ұшқын) — молодёжное пространство в Алматы</h1><p>__DESCRIPTION__</p><p>Вступить: <a href="https://t.me/__BOT__">Telegram-бот @__BOT__</a>. Включите JavaScript, чтобы увидеть сайт целиком.</p></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

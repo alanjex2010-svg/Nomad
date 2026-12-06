@@ -14,6 +14,13 @@ export const config = {
      Пример: "https://ushqyn.vercel.app" — без слэша в конце. */
   siteUrl: 'https://ushqyn.vercel.app', // TODO: замените после деплоя
 
+  /* Код подтверждения из Google Search Console (способ «Тег HTML»):
+     только значение content="…", например 'AbC123…'. Пусто — тег не добавляется. */
+  googleVerification: '',
+
+  /* Как люди могут искать вас — попадает в описание для Google */
+  searchNames: ['Ушкын', 'Ұшқын', 'Ushqyn', 'Ushkyn'],
+
   /* Язык, который открывается по умолчанию: 'ru' или 'kk' */
   defaultLanguage: 'ru' as 'ru' | 'kk',
 

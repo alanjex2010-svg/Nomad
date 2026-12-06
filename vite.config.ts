@@ -19,6 +19,29 @@ function siteMeta(): Plugin {
         .replaceAll('__TITLE__', esc(t.meta.title))
         .replaceAll('__DESCRIPTION__', esc(t.meta.description))
         .replaceAll('__LANG__', config.defaultLanguage)
+        .replaceAll('__BOT__', config.links.bot)
+        .replaceAll('__ALT_NAMES__', JSON.stringify(config.searchNames.filter((n) => n !== 'Ushqyn')))
+        .replace(
+          '__GOOGLE_VERIFICATION__',
+          config.googleVerification
+            ? `<meta name="google-site-verification" content="${esc(config.googleVerification)}" />`
+            : '',
+        )
+    },
+    // robots.txt и sitemap.xml собираются из адреса в config.ts
+    generateBundle() {
+      const url = config.siteUrl.replace(/\/$/, '')
+      const today = new Date().toISOString().slice(0, 10)
+      this.emitFile({
+        type: 'asset',
+        fileName: 'robots.txt',
+        source: `User-agent: *\nAllow: /\n\nSitemap: ${url}/sitemap.xml\n`,
+      })
+      this.emitFile({
+        type: 'asset',
+        fileName: 'sitemap.xml',
+        source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${url}/</loc><lastmod>${today}</lastmod></url>\n</urlset>\n`,
+      })
     },
   }
 }
