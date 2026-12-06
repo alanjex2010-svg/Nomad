@@ -86,7 +86,7 @@ T: dict[str, dict[str, str]] = {
         "ask_prompt": "Спрашивай: про зоны, искры, расписание, правила — что угодно про Ushqyn.",
         "not_found": "Уточню у команды Ushqyn — они ответят тебе здесь",
         "ai_down": "Сейчас не могу ответить. Я передал вопрос команде, тебе ответят здесь.",
-        "ai_down_later": "Сейчас не могу ответить — попробуй чуть позже или загляни в наш Telegram-канал.",
+        "ai_down_later": "Сейчас не могу ответить — попробуй чуть позже.",
         "join_intro": (
             "Запись займёт минуту. Я спрошу имя, возраст, телефон и что тебе интересно.\n\n"
             "Сколько тебе лет?"
@@ -96,8 +96,7 @@ T: dict[str, dict[str, str]] = {
         "age_under": "Меньше 13",
         "age_over": "Больше 19",
         "too_young": (
-            "Ushqyn — для ребят от 13 лет. Ждём тебя, когда подрастёшь! "
-            "А пока можешь подписаться на наш канал."
+            "Ushqyn — для ребят от 13 лет. Ждём тебя, когда подрастёшь!"
         ),
         "too_old": (
             "Участники Ushqyn — ребята 13–19 лет. Но ты можешь стать наставником "
@@ -173,7 +172,7 @@ T: dict[str, dict[str, str]] = {
         "ask_prompt": "Сұра: аймақтар, ұшқындар, кесте, ережелер — Ushqyn туралы кез келген нәрсе.",
         "not_found": "Ushqyn командасынан нақтылаймын — олар саған осында жауап береді",
         "ai_down": "Қазір жауап бере алмаймын. Сұрағыңды командаға жібердім, саған осында жауап береді.",
-        "ai_down_later": "Қазір жауап бере алмаймын — сәл кейінірек жаз немесе Telegram-арнамызға қара.",
+        "ai_down_later": "Қазір жауап бере алмаймын — сәл кейінірек жаз.",
         "join_intro": (
             "Жазылу бір минут алады. Атыңды, жасыңды, телефоныңды және саған не қызық екенін сұраймын.\n\n"
             "Жасың нешеде?"
@@ -183,8 +182,7 @@ T: dict[str, dict[str, str]] = {
         "age_under": "13-тен кіші",
         "age_over": "19-дан үлкен",
         "too_young": (
-            "Ushqyn — 13 жастан бастап. Өскенде күтеміз! "
-            "Әзірге арнамызға жазылуға болады."
+            "Ushqyn — 13 жастан бастап. Өскенде күтеміз!"
         ),
         "too_old": (
             "Ushqyn қатысушылары — 13–19 жастағы жастар. Бірақ сен тәлімгер болып "
@@ -641,7 +639,8 @@ async def on_button(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
             reset_form(ud)
             links = read_content()["links"]
             msg = t["too_young"] if group == "under" else t["too_old"]
-            await q.message.reply_text(msg, reply_markup=kb([(t["btn_channel"], "url:" + links["telegram"])]))
+            channel = [[(t["btn_channel"], "url:" + links["telegram"])]] if links.get("telegram") else []
+            await q.message.reply_text(msg, reply_markup=kb(*channel) if channel else None)
             return
         ud["form"]["minor"] = group == "minor"
         ud["state"] = S_CONSENT
@@ -684,7 +683,10 @@ async def on_button(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         links = read_content()["links"]
         await q.message.reply_text(
             t["thanks"].format(name=name, night=next_night(lang)),
-            reply_markup=kb([(t["btn_channel"], "url:" + links["telegram"])], [(t["btn_schedule"], "schedule")]),
+            reply_markup=kb(
+                *([[(t["btn_channel"], "url:" + links["telegram"])]] if links.get("telegram") else []),
+                [(t["btn_schedule"], "schedule")],
+            ),
         )
     elif data == "confirm_edit" and state == S_CONFIRM:
         await hide_buttons()

@@ -49,14 +49,18 @@ export function FinalCta() {
           >
             {t.final.form}
           </a>
-          <a href={config.links.telegram} {...ext} className="btn btn-secondary min-h-16 px-7 text-lg">
-            <TelegramIcon />
-            {t.final.telegram}
-          </a>
-          <a href={config.links.instagram} {...ext} className="btn btn-secondary min-h-16 px-7 text-lg">
-            <InstagramIcon />
-            {t.final.instagram}
-          </a>
+          {config.links.telegram && (
+            <a href={config.links.telegram} {...ext} className="btn btn-secondary min-h-16 px-7 text-lg">
+              <TelegramIcon />
+              {t.final.telegram}
+            </a>
+          )}
+          {config.links.instagram && (
+            <a href={config.links.instagram} {...ext} className="btn btn-secondary min-h-16 px-7 text-lg">
+              <InstagramIcon />
+              {t.final.instagram}
+            </a>
+          )}
         </div>
       </div>
     </section>

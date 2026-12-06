@@ -51,7 +51,13 @@ function infoMd(lang: Lang, t: Dict): string {
   h(t.ideas.title)
   L.push(`${t.ideas.lead} ${t.ideas.note} Форма — на сайте: ${config.siteUrl}/#ideas`)
   h('Контакты / Байланыс')
-  L.push(`Telegram: ${config.links.telegram}`, `Instagram: ${config.links.instagram}`, `Email: ${config.links.email}`)
+  const contacts = [
+    ['Telegram-бот', `https://t.me/${config.links.bot}`],
+    ['Telegram-канал', config.links.telegram],
+    ['Instagram', config.links.instagram],
+    ['Email', config.links.email],
+  ].filter(([, v]) => v)
+  contacts.forEach(([k, v]) => L.push(`${k}: ${v}`))
   L.push(`Сайт: ${config.siteUrl}`)
   return L.join('\n')
 }

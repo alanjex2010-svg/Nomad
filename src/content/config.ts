@@ -19,12 +19,14 @@ export const config = {
 
   /* ---------- Ссылки ---------- */
   links: {
-    telegram: 'https://t.me/ushqyn', // TODO: ваш Telegram-канал
-    instagram: 'https://instagram.com/ushqyn', // TODO: ваш Instagram
+    /* Пустая строка '' — кнопка на сайте и в боте скрыта.
+       Когда появятся, впишите полные ссылки, например 'https://t.me/ushqyn_channel'. */
+    telegram: '', // TODO: ваш Telegram-канал
+    instagram: '', // TODO: ваш Instagram
     /* Имя Telegram-бота для вступления — без @ и без https://t.me/.
        Все кнопки «Вступить» ведут в этого бота. */
     bot: 'ushqyn_kz_bot', // TODO: имя вашего бота из @BotFather
-    email: 'hello@ushqyn.kz', // TODO: почта для родителей и партнёров
+    email: '', // TODO: почта для родителей и партнёров (пусто — пишут боту)
   },
 
   /* ---------- Цифры трекшна ----------
@@ -38,3 +40,6 @@ export const config = {
 /* Ссылка «Вступить»: открывает бота и сразу запускает запись.
    source — откуда пришёл человек (видно в таблице заявок). */
 export const joinUrl = (source: string) => `https://t.me/${config.links.bot}?start=join_${source}`
+
+/* Просто открыть бота (вопросы, связь с командой) */
+export const botUrl = (source = 'site') => `https://t.me/${config.links.bot}?start=${source}`

@@ -38,3 +38,4 @@ bot/__pycache__/
 bot/state.pickle*
 bot/ideas.csv
 bot/launchd.log
+.env*

@@ -1,5 +1,5 @@
 import { useI18n } from '../i18n'
-import { config } from '../content/config'
+import { botUrl, config } from '../content/config'
 import { Logo } from './Graphics'
 
 const YEAR = new Date().getFullYear()
@@ -19,20 +19,31 @@ export function Footer() {
         </div>
         <ul className="flex flex-wrap gap-x-6 gap-y-3 text-bg/85">
           <li>
-            <a href={config.links.telegram} {...ext} className="underline-offset-4 hover:text-highlight hover:underline">
-              Telegram
+            <a href={botUrl('footer')} {...ext} className="underline-offset-4 hover:text-highlight hover:underline">
+              @{config.links.bot}
             </a>
           </li>
-          <li>
-            <a href={config.links.instagram} {...ext} className="underline-offset-4 hover:text-highlight hover:underline">
-              Instagram
-            </a>
-          </li>
-          <li>
-            <a href={`mailto:${config.links.email}`} className="underline-offset-4 hover:text-highlight hover:underline">
-              {config.links.email}
-            </a>
-          </li>
+          {config.links.telegram && (
+            <li>
+              <a href={config.links.telegram} {...ext} className="underline-offset-4 hover:text-highlight hover:underline">
+                Telegram
+              </a>
+            </li>
+          )}
+          {config.links.instagram && (
+            <li>
+              <a href={config.links.instagram} {...ext} className="underline-offset-4 hover:text-highlight hover:underline">
+                Instagram
+              </a>
+            </li>
+          )}
+          {config.links.email && (
+            <li>
+              <a href={`mailto:${config.links.email}`} className="underline-offset-4 hover:text-highlight hover:underline">
+                {config.links.email}
+              </a>
+            </li>
+          )}
         </ul>
       </div>
       <div className="wrap border-t border-bg/15 py-6 text-sm text-bg/65">

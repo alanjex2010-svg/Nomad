@@ -1,5 +1,5 @@
 import { useI18n } from '../i18n'
-import { config } from '../content/config'
+import { botUrl, config } from '../content/config'
 import { HornMark } from './Graphics'
 
 export function Parents() {
@@ -34,10 +34,17 @@ export function Parents() {
           ))}
         </div>
 
-        <a href={`mailto:${config.links.email}`} className="btn btn-secondary mt-6">
-          {t.parents.contactCta}
-          <span className="font-sans text-sm font-normal opacity-75">{config.links.email}</span>
-        </a>
+        {config.links.email ? (
+          <a href={`mailto:${config.links.email}`} className="btn btn-secondary mt-6">
+            {t.parents.contactCta}
+            <span className="font-sans text-sm font-normal opacity-75">{config.links.email}</span>
+          </a>
+        ) : (
+          <a href={botUrl('parents')} target="_blank" rel="noopener noreferrer" className="btn btn-secondary mt-6">
+            {t.parents.contactCta}
+            <span className="font-sans text-sm font-normal opacity-75">@{config.links.bot}</span>
+          </a>
+        )}
       </div>
     </section>
   )
